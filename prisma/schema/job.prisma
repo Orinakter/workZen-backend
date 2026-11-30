@@ -1,0 +1,36 @@
+model Job {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  description    String
+  requirements   String?
+  location       String?
+  salaryMin      Decimal?      @db.Decimal(12, 2)
+  salaryMax      Decimal?      @db.Decimal(12, 2)
+
+  jobType        JobType       @default(FULL_TIME)
+  workplaceType WorkplaceType  @default(ONSITE)
+  status         JobStatus     @default(DRAFT)
+
+  applicationDeadline DateTime?
+
+  recruiterId    String
+  companyId      String
+  categoryId     String?
+
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  // Relations
+  recruiter    User          @relation("RecruiterJobs", fields: [recruiterId], references: [id], onDelete: Cascade)
+  company      Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  category     Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  applications Application[]
+  savedJobs    SavedJob[]
+
+  @@index([recruiterId])
+  @@index([companyId])
+  @@index([categoryId])
+  @@index([status])
+  @@map("jobs")
+}

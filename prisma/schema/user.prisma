@@ -1,0 +1,20 @@
+model User {
+  id        String        @id @default(cuid())
+  name      String
+  email     String        @unique
+  password  String
+  role      Role          @default(CANDIDATE)
+  status    AccountStatus @default(ACTIVE)
+
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  // Relations
+  candidateProfile CandidateProfile?
+  company          Company?
+  jobs             Job[]                @relation("RecruiterJobs")
+  applications     Application[]
+  savedJobs        SavedJob[]
+
+  @@map("users")
+}

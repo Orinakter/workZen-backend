@@ -1,0 +1,17 @@
+model SavedJob {
+  id     String @id @default(cuid())
+
+  userId String
+  jobId  String
+
+  createdAt DateTime @default(now())
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  // Same job cannot be saved twice by one user
+  @@unique([userId, jobId])
+  @@index([userId])
+  @@map("saved_jobs")
+}

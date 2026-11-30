@@ -1,0 +1,19 @@
+model CandidateProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  phone       String?
+  address     String?
+  bio         String?
+  skills      String[]
+  experience  Int      @default(0)
+  resumeUrl   String?
+  portfolio   String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relation
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("candidate_profiles")
+}
