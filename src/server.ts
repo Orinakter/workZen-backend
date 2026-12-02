@@ -8,7 +8,7 @@ const main = async()=>{
         await prisma.$connect();
         console.log(`Prisma DB connected Successfully`);
 
-        app.listen(()=>{
+        app.listen(port,()=>{
             console.log(`prisma press running on the port:${port}`)
         })
         
