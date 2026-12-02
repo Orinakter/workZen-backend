@@ -2,15 +2,19 @@ import express, { Application, Request, Response } from "express";
 import { notFound } from "./utilis/notFound";
 import { globalErrorHandler } from "./utilis/globalErrorHandler";
 import { authRouter } from "./moduler/auth/auth.route";
+import cookieParser from "cookie-parser";
+import { userRouter } from "./moduler/user/user.route";
 
 const app:Application = express();
 
 // middleware
 
 app.use(express.json());
+app.use(cookieParser());
 
 // routing middleware
 app.use("/api/auth",authRouter);
+app.use("/api/users",userRouter);
 // route route
 
 app.get("/",(req:Request,res:Response)=>{
