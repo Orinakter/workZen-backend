@@ -1,19 +1,13 @@
 import { NextFunction, Request, RequestHandler, Response } from "express";
 
-export const catchAsync = (fn: RequestHandler) => {
-  return async (
+export const catchAsync = (fn: RequestHandler): RequestHandler => {
+  return (
     req: Request,
     res: Response,
     next: NextFunction
   ) => {
-    try {
-      await fn(req, res, next);
-    } catch (error: any) {
-      res.status(500).json({
-        success: false,
-        message: error.message || "Something went wrong",
-        data: {},
-      });
-    }
+    Promise.resolve(fn(req, res, next)).catch((error) => {
+      next(error);
+    });
   };
 };

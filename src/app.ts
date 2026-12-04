@@ -4,6 +4,7 @@ import { globalErrorHandler } from "./utilis/globalErrorHandler";
 import { authRouter } from "./moduler/auth/auth.route";
 import cookieParser from "cookie-parser";
 import { userRouter } from "./moduler/user/user.route";
+import { companyRouter } from "./moduler/company/company.route";
 
 const app:Application = express();
 
@@ -15,7 +16,11 @@ app.use(cookieParser());
 // routing middleware
 app.use("/api/auth",authRouter);
 app.use("/api/users",userRouter);
-// route route
+app.use("/api/company",companyRouter);
+
+
+
+// Root route
 
 app.get("/",(req:Request,res:Response)=>{
 
